@@ -30,7 +30,8 @@ Path: . Last checked against live pages: .
 
 ## Prompt sources
 
--
+- AnswerThePublic (AI Models report, People Also Ask, keywords): account or report links:
+- Other sources (community threads, FAQs, comparison pages, sales and support questions):
 
 ## Conversions and analytics
 
@@ -51,6 +52,7 @@ Path: . Last checked against live pages: .
 | Role | Tool | MCP tool names |
 |---|---|---|
 | Prompt tracker | | |
+| Prompt research | AnswerThePublic | none (browser) |
 | Browser for manual runs | | |
 | GA4 | | |
 | Search Console | | |

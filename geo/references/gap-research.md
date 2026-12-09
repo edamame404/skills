@@ -30,7 +30,7 @@ Explains why AI answers leave the company out or prefer a competitor, from a tra
 - **Recommendation**, with owner.
 - **How we'd know it worked:** the prompts to re-run and the comparison group (tracking.md, "Re-measure a change").
 
-Rank by business value × gap to the leader × feasibility. Access blockers and wrong facts go first.
+Rank by business value × gap to the leader × feasibility, and give each a confidence level (how many runs and engines support it). Access blockers and wrong facts go first. Say which opportunity goes first, which you would deprioritise, and why.
 
 ## Off-site plan
 

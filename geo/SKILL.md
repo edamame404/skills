@@ -25,10 +25,10 @@ Ask for:
 3. **Competitors:** 3-8 named businesses. Share of voice means nothing without them.
 4. **Engines** that matter to buyers. Default: ChatGPT, Google AI Overviews, Google AI Mode, Perplexity, Gemini, Claude, Copilot.
 5. **Brand-facts file:** current product names, plans, prices, trial terms, features, limits, with the date each was checked. No accuracy check runs without it.
-6. **Prompt sources:** sales-call and support questions, on-site search, Search Console question queries, People Also Ask, community threads, comparison pages.
+6. **Prompt sources:** AnswerThePublic (its AI Models report shows how people word prompts to AI assistants), People Also Ask and related searches, community threads, the company's and competitors' FAQs and comparison pages, sales-call and support questions, on-site search, Search Console question queries.
 7. **Conversions** and analytics access (GA4, Search Console, Bing Webmaster Tools, CDN or server logs).
 8. **AI bot policy:** allow search bots; training opt-in or opt-out; user-triggered fetchers. A business decision; record who made it.
-9. **Tools.** Save each connection's exact MCP tool names as `ServerName:tool_name`: a prompt tracker if there is one (Ahrefs Brand Radar or similar), a browser (Claude in Chrome) for manual runs, GA4, Search Console, the task tracker.
+9. **Tools.** Save each connection's exact MCP tool names as `ServerName:tool_name`: a prompt tracker if there is one (Ahrefs Brand Radar or similar), AnswerThePublic for prompt research (no MCP: use it in the browser and save the report link), a browser (Claude in Chrome) for manual runs, GA4, Search Console, the task tracker.
 10. **Policies:** community participation (always disclosed), PR stance, and a deny list.
 
 If a saved connection fails during a task, say which one, carry on with what works, and label what is missing.
@@ -69,8 +69,8 @@ Copy the checklist into the reply and tick items off as you go.
 - [ ] 1. Onboarding: fill the geo block and the brand-facts file
 - [ ] 2. Access audit: robots.txt by bot type, CDN and firewall, server HTML, snippet settings, the Search Console AI control, Bing indexing (capability 1)
 - [ ] 3. llms.txt: check the current file; draft one for a person to publish (capability 9)
-- [ ] 4. Build the prompt set from real questions; lock a core set of 30-50 (capability 2)
-- [ ] 5. Baseline: 3-8 runs per prompt per engine, raw answers saved (capability 2)
+- [ ] 4. Build the prompt set from real questions (AnswerThePublic first); lock a core set of 30-50 (capability 2)
+- [ ] 5. Pilot run, then the baseline: 3-8 runs per prompt per engine, raw answers saved (capability 2)
 - [ ] 6. Gap diagnosis and a map of the sites AI cites (capability 3)
 - [ ] 7. Accuracy audit against the brand-facts file (capability 5)
 - [ ] 8. Analytics: GA4 AI channel, Search Console and Bing AI reports, AI bot logs (capability 8)

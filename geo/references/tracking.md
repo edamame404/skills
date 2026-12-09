@@ -6,16 +6,26 @@ How to find out whether AI answers name, recommend and cite the company: in Chat
 - [ ] 1. Read geo-profile.md and the brand-facts file; note the date the facts were checked
 - [ ] 2. Write the prompt set and save where each wording comes from
 - [ ] 3. Fix and write down the run conditions per engine
-- [ ] 4. Run every prompt the planned number of times; capture each run
-- [ ] 5. Log one row per run; check the log against the raw answers
-- [ ] 6. Write variance notes per prompt and engine
-- [ ] 7. Build the summary table
-- [ ] 8. Hand the findings to gap research (gap-research.md) when there is a gap to explain
+- [ ] 4. Pilot one prompt on one engine; fix the brief, then start the counted runs
+- [ ] 5. Run every prompt the planned number of times; capture each run
+- [ ] 6. Log one row per run; check the log against the raw answers
+- [ ] 7. Write variance notes per prompt and engine
+- [ ] 8. Build the summary table
+- [ ] 9. Hand the findings to gap research (gap-research.md) when there is a gap to explain
+- [ ] 10. Package the report and the evidence folder
 ```
 
 ## 1. The prompt set
 
-- Write prompts the way buyers ask, from real sources: People Also Ask, community threads, sales and support questions, the company's own FAQ, competitor and review comparison pages. Save a screenshot or link for each wording and keep an index (`prompt-sources/`). Label any prompt you wrote yourself as synthetic.
+- Write prompts the way buyers ask, from real sources. Give every prompt at least two sources, save a screenshot or link for each and keep an index (`prompt-sources/index.md`, with the capture date and the Google `hl`/`gl` used). Label any prompt you wrote yourself as synthetic. Sources, in order of use:
+  - **AnswerThePublic:** the AI Models report (prompts people send to ChatGPT and other assistants on the topic), its People Also Ask questions, and its keyword suggestions. The AI Models report is the closest public record of how buyers word prompts; start there. Save the report link.
+  - Google: People Also Ask, related searches ("People also search for"), and the questions an AI Overview asks the searcher back (for example "what will you use the site for?").
+  - Community threads (Reddit, forums) where buyers ask in their own words; note the comment count.
+  - The company's own FAQ, competitor FAQs and comparison pages, and review sites' comparisons.
+  - Sales-call and support questions, on-site search, Search Console question queries.
+- Search volumes for prompt-length wordings are small or zero. Say in the report that the prompts are representative of how people ask, not a ranking of the most-asked questions.
+- Cover the buyer stages evenly: **researching** (who is out there), **comparing** (the company against a rival, price), **choosing** (fit for a specific need). A study of 6 prompts takes two per stage. Each prompt tests one thing: a persona, the category, a head-to-head, price, a feature, fit for a purchase.
+- Fix the wording before the first run and keep 2-4 spares, written down, for a later round.
 - Mix two kinds:
   - **Prompts that don't name the company**, where the question is whether it is named at all: the category ("best X for small businesses"), a persona with a need ("I run a small Y business, which X should I use?"), price ("cheapest X that includes Z"), a feature or use case ("I need X with online booking").
   - **Prompts that name the company**, where the question is the verdict: head-to-head ("Company vs Competitor: which is better for…?") and fit ("Is Company's X right for me if…?").
@@ -29,6 +39,7 @@ Write these down before the first run, and repeat them in the header of every ra
 - date and time window, location (connection or Google `gl`/`hl` settings), language
 - account state (signed out, signed in, plan) and mode (temporary or incognito chat, model label the engine shows)
 - one new chat per run; prefer signed-out, temporary or incognito modes so the user's history and memory don't shape answers, and record when that isn't possible
+- if a condition changes mid-study (a tab signs itself in, a mode changes), write down what changed and the time, label the runs before and after, and say in the report whether they are counted together
 
 Per engine:
 
@@ -44,7 +55,11 @@ Per engine:
 
 Run counts: 3-8 runs per prompt per engine. Default: 5 on the engines that matter most, at least 2 on the rest. Fewer than 5 is directional; say so.
 
-## 3. Doing the runs
+## 3. Pilot run
+
+Before the counted runs, run one prompt once on one engine with the shared brief. Check that the raw file, screenshots, sources and row come out complete, then fix the brief or the tooling. Keep the pilot in `pilot/` with its own row and don't count it.
+
+## 4. Doing the runs
 
 Run them with a tracker tool when one is connected (label its numbers as the tracker reports them), or manually in a browser. Manual runs can go in parallel: one agent per engine, each in its own tab, all following one shared brief ([assets/run-brief.md](assets/run-brief.md)).
 
@@ -54,16 +69,16 @@ Per run:
 2. Wait for the answer to finish. Read the whole text.
 3. Open the sources list so all of it shows. Record every cited source: site, title, date if shown, URL.
 4. Screenshot the whole answer top to bottom, and the sources list. No other chats, account details or browser-extension overlays in the shot.
-5. Save the answer verbatim as `raw/<engine>-p<prompt>-r<run>.txt` with the header from step 2, the prompt, the answer, any follow-up suggestions shown (not clicked), and the sources.
+5. Save the answer verbatim as `raw/<engine>-p<prompt>-r<run>.txt` with the run-conditions header (section 2), the prompt, the answer, any follow-up suggestions shown (not clicked), and the sources.
 6. Write the run's row in the run log ([assets/run-log-columns.md](assets/run-log-columns.md)).
 
 Stop and report on a login wall, captcha, rate limit, or anything asking for approval or payment. Never sign in, change settings, or work around it. Choose "reject non-essential" on cookie banners.
 
-## 4. Checking the log
+## 5. Checking the log
 
-Read each row against its raw answer before counting: brand order, position, the recommendation level and the product name are where logs go wrong. Fix the row or list it under "Known issues" in the evidence README.
+Read each row against its raw answer before counting: brand order, position, the recommendation level and the product name are where logs go wrong. Fix the row or list it under "Known issues" in the evidence README. Recount every reported number from the log before it goes into the report, and replace any earlier draft figure that the recount changes.
 
-## 5. Variance notes (per prompt, per engine)
+## 6. Variance notes (per prompt, per engine)
 
 - In how many runs the company was named, its position each time, and the role it was given ("budget option", "best for beginners").
 - Which competitors appeared in every run and which rotated; who was the top pick.
@@ -72,7 +87,7 @@ Read each row against its raw answer before counting: brand order, position, the
 - Which source domains repeated; whether the company's own pages were cited; whether runs that cited its pages named it more often.
 - Caveats attached to the company, and features credited to competitors but not to it.
 
-## 6. Summary table
+## 7. Summary table
 
 - **Prompts that don't name the company:** named x of n per engine and in total, with where it stands (first, never above third, last on the list).
 - **Who is named:** count per brand across those prompts, and who is named first.
@@ -80,7 +95,11 @@ Read each row against its raw answer before counting: brand order, position, the
 - **Own domain as a source:** runs with the company's pages among the sources, per prompt, out of the runs that showed sources.
 - **Product name used:** current name, former names, no product name.
 
-Keep an evidence folder: `run-log.csv`, `raw/`, `shots/`, `prompt-sources/`, `summary-table.md`, and a README with the run conditions, the file naming, the columns and the known issues. Every number in a report traces to it.
+## 8. The report and the evidence folder
+
+Keep an evidence folder: `run-log.csv`, `raw/`, `shots/`, `prompt-sources/`, `source-pages/` (screenshots, with the date, of the company's and third-party pages behind a finding, such as the plan table a price claim was checked against), `pilot/`, `summary-table.md`, and a README with the run conditions, the file naming, the columns and the known issues. Every number in a report traces to it.
+
+The report (a deck or a document) states the method once: dates, location, language, engines, account states, run counts, and that the sample is directional. The body carries the summary table and the opportunities from gap research; raw answers and screenshots go to the appendix. Hand over the evidence folder as one archive with the report.
 
 ## Metrics for ongoing tracking
 
