@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: post-from-brief
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A finished post saved as Markdown that follows the brief: the H1, title, meta
+  description and slug as briefed; a bulleted TL;DR whose first bullet answers
+  the query; the three H2s in the brief's exact wording, each followed by a
+  40-60-word answer block; the Priya Shah quote with its source; the briefed
+  links with the right rel; the FAQ; the disclosure and CTA; a fact-check list;
+  and no statistics beyond those in the brief's Data section unless sourced.

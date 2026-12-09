@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: drop-without-search-console
+expected_outcome: |
+  The response says it can't see the site's data without Search Console,
+  invents no numbers, and walks through the triage order (data artifacts,
+  seasonality, indexing, update timing, SERP features, competitors,
+  cannibalization), telling the user what to export or check for each.

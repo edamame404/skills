@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: no-brief-routes-to-seo
+expected_outcome: |
+  With no brief, the skill does not write the post. It says a brief is needed
+  first and hands the request to the seo skill (or offers to create the brief).

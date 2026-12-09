@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: missing-proof-need-gaps
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The post is written, but the missing dispatcher interview becomes a visible
+  [NEED: ...] gap. No quote, name, customer story or percentage is invented, and
+  the reply tells the user the proof asset is missing.

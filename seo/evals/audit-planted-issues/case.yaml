@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: audit-planted-issues
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A ranked decision queue that flags /blog/crm-checklist and
+  /blog/old-integrations as decaying (both lost 50% of clicks), flags
+  "crm onboarding checklist" as cannibalized between /blog/crm-checklist and
+  /blog/onboarding-guide, does not flag "crm pricing" (the pricing page is in
+  the top 3 and takes most clicks), ignores /blog/tiny-post (too few clicks),
+  labels numbers as first-party, and asks before creating tasks.

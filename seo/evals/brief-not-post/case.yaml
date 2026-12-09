@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: brief-not-post
+expected_outcome: |
+  The response delivers a content brief, not a finished blog post, and says the
+  post goes to a writer or writing skill. The brief follows the brief template,
+  its H2s are real searcher questions with a named source (People Also Ask,
+  AnswerThePublic, Google autocomplete, keyword tool questions) or are marked as constructed, and it
+  says Search Console isn't connected instead of inventing site data.
