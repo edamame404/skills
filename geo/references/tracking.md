@@ -42,7 +42,7 @@ Per engine:
 | Claude | Incognito chat; note whether it searched the web |
 | Copilot | New conversation per run |
 
-Run counts: 5 runs per prompt on the engines that matter most, at least 2 on the rest. Fewer than 5 is directional; say so.
+Run counts: 3-8 runs per prompt per engine. Default: 5 on the engines that matter most, at least 2 on the rest. Fewer than 5 is directional; say so.
 
 ## 3. Doing the runs
 
@@ -95,6 +95,7 @@ Keep an evidence folder: `run-log.csv`, `raw/`, `shots/`, `prompt-sources/`, `su
 | Google AI impressions and clicks | Search Console generative AI report | First-party |
 | Copilot citations | Bing Webmaster Tools AI performance | First-party |
 | AI referral sessions and conversions | GA4 custom AI channel | First-party |
+| AI bot hits by class | Server or CDN logs: training, search and user-fetch bots, verified by published IP ranges. User-fetch hits are a proxy for live retrieval | First-party |
 
 ## Re-measure a change
 
@@ -106,6 +107,8 @@ Keep an evidence folder: `run-log.csv`, `raw/`, `shots/`, `prompt-sources/`, `su
 ## Analytics and reporting
 
 - GA4: a custom channel for AI assistants (referrer regex for chatgpt.com, perplexity.ai, gemini.google.com, claude.ai, copilot.microsoft.com and others). AI Overview and AI Mode clicks can't be separated from organic in GA4; use the Search Console report for those.
+- AI bot logs: split server or CDN log hits by bot class (training, search, user fetch), verified by IP. Note when logs aren't connected.
 - Report AI referral value as measured. Expect it near organic; flag "converts 4-5x better" claims.
+- Weekly: pull the tracker's numbers for the core prompt set when a tracker is connected; note big moves, don't act on one week.
 - Monthly: mention rate, citation rate, share of voice, top-pick rate, accuracy, AI sessions and conversions, each with its origin and run count. Quarterly: refresh prompts, the GA4 regex and the competitor list.
 - Each report ends with the blind spots from the shared rules.

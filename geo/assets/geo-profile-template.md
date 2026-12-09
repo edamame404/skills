@@ -2,6 +2,8 @@
 
 Saved [date]. Update when products, prices, competitors or tools change.
 
+Use this as `geo-profile.md`, or paste it into the profile shared with the seo skill under a `## geo` heading (move every heading one level down). In the shared profile, skip sections it already has (brand, markets, competitors, tools).
+
 ## Brand
 
 - Names that count as "us":
